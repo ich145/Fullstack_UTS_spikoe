@@ -1,27 +1,60 @@
 <?php
 session_start();
+include "class.php";
 
-// ========================================
-// DATA SEMENTARA
-// ========================================
-
-// GANTI dengan class milik kelompok
-include "soal.php";
-include "jawaban.php";
-
-// GANTI nama session jika temanmu sudah menentukan
+$soal = new Soal();
+$jawaban = new Jawaban();
 $jawabanUser = $_SESSION['jawaban'];
+
 $jumlahBenar = 0;
+$totalSoal = 0;
+
+$dataSoal = $soal->getAllQuestion();
+
+while ($data = $dataSoal->fetch_assoc()) {
+
+    $totalSoal++;
+
+    $idSoal = $data['idsoal'];
+
+    $dataJawaban = $jawaban->getAnswerByQuestion($idSoal);
+    $jawabanBenar = $jawaban->getTrueAnswer($idSoal);
+
+    $idJawabanUser = $jawabanUser[$idSoal];
+    $isiJawabanUser = "";
+
+    while ($jwb = $dataJawaban->fetch_assoc()) {
+        if ($jwb['idjawaban'] == $idJawabanUser) {
+            $isiJawabanUser = $jwb['isi_jawaban'];
+        }
+    }
+
+    if ($idJawabanUser == $jawabanBenar['idjawaban']) {
+        $jumlahBenar++;
+        $benar = true;
+    } else {
+        $benar = false;
+    }
+
+    echo $data['nomor'] . ". ";
+    echo $data['pertanyaan'] . "<br>";
+
+    echo "Jawaban user : ";
+    echo $isiJawabanUser;
+
+    if ($benar) {
+        echo " (benar)";
+    } else {
+        echo " (salah)<br>";
+        echo "Jawaban benar : ";
+        echo $jawabanBenar['isi_jawaban'];
+    }
+
+    echo "<br><br>";
+}
+$skorAkhir = $jumlahBenar * 10;
+echo "Skor Akhir : " . $skorAkhir;
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kesimpulan</title>
-</head>
-<body>
-    
-</body>
-</html>
+<br><br>
+<a href="index.php?playagain=1">PLAY AGAIN</a>
