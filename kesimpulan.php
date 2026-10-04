@@ -57,4 +57,6 @@ echo "Skor Akhir : " . $skorAkhir;
 ?>
 
 <br><br>
-<a href="index.php?playagain=1">PLAY AGAIN</a>
+<form method="POST" action="index.php">
+    <button type="submit" name="btnPlayAgain">Play Again</button>
+</form>

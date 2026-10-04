@@ -7,7 +7,7 @@ require_once("class.php");
 $soal = new Soal();
 $jawaban = new Jawaban();
 
-if (isset($_GET['playagain'])) {
+if (isset($_POST['btnPlayAgain']) || isset($_GET['playagain'])) {
     $_SESSION['jawaban'] = array();
 }
 
