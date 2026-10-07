@@ -1,11 +1,8 @@
 <?php
-
 session_start();
 
-//require_once("class.php");\
-require_once("classSoal.php");
-require_once("classJawaban.php");
-
+require_once "classSoal.php";
+require_once "classJawaban.php";
 
 $soal = new Soal();
 $jawaban = new Jawaban();
@@ -18,30 +15,16 @@ if (!isset($_SESSION['jawaban'])) {
     $_SESSION['jawaban'] = array();
 }
 
-$dataSemuaSoal = $soal->getAllQuestion();
+// Mengambil angka halaman terakhir dari method Class
+$halamanTerakhir = $soal->getHalamanTerakhir();
 
-$halamanTerakhir = 0;
-
-while ($data = $dataSemuaSoal->fetch_assoc()) {
-    if ($data['halaman_ke'] > $halamanTerakhir) {
-        $halamanTerakhir = $data['halaman_ke'];
-    }
-}
-
-if (isset($_GET['halaman'])) {
-    $halaman_ke = $_GET['halaman'];
-} else {
-    $halaman_ke = 1;
-}
-
-$halaman_ke = (int) $halaman_ke;
+$halaman_ke = isset($_GET['halaman']) ? (int)$_GET['halaman'] : 1;
 
 if (isset($_POST['next'])) {
-
-    $jawabanUser = $_POST['jawaban'];
-
-    foreach ($jawabanUser as $idsoal => $idjawaban) {
-        $_SESSION['jawaban'][$idsoal] = $idjawaban;
+    if (isset($_POST['jawaban'])) {
+        foreach ($_POST['jawaban'] as $idsoal => $idjawaban) {
+            $_SESSION['jawaban'][$idsoal] = $idjawaban;
+        }
     }
 
     $halamanBerikutnya = $halaman_ke + 1;
@@ -56,11 +39,10 @@ if (isset($_POST['next'])) {
 }
 
 if (isset($_POST['previous'])) {
-
-    $jawabanUser = $_POST['jawaban'];
-
-    foreach ($jawabanUser as $idsoal => $idjawaban) {
-        $_SESSION['jawaban'][$idsoal] = $idjawaban;
+    if (isset($_POST['jawaban'])) {
+        foreach ($_POST['jawaban'] as $idsoal => $idjawaban) {
+            $_SESSION['jawaban'][$idsoal] = $idjawaban;
+        }
     }
 
     $halamanSebelumnya = $halaman_ke - 1;
@@ -69,8 +51,8 @@ if (isset($_POST['previous'])) {
     exit;
 }
 
-$dataSoal = $soal->getQuestion($halaman_ke);
-
+// Ambil list soal berbentuk Array
+$listSoal = $soal->getQuestion($halaman_ke);
 ?>
 
 <!DOCTYPE html>
@@ -84,27 +66,17 @@ $dataSoal = $soal->getQuestion($halaman_ke);
 
     <h1>Halaman Soal <?php echo $halaman_ke; ?></h1>
 
-    <?php while ($data = $dataSoal->fetch_assoc()) { ?>
+    <?php foreach ($listSoal as $data) { ?>
 
         <div>
-
             <h3>
                 <?php echo $data['nomor']; ?>.
                 <?php echo $data['pertanyaan']; ?>
             </h3>
 
             <?php
-
-            $dataJawaban = $jawaban->getAnswerByQuestion($data['idsoal']);
-
-            $listJawaban = array();
-
-            while ($jawabanData = $dataJawaban->fetch_assoc()) {
-                $listJawaban[] = $jawabanData;
-            }
-
-            shuffle($listJawaban);
-
+            // Opsi jawaban dari method Class Jawaban (sudah acak)
+            $listJawaban = $jawaban->getAnswerByQuestion($data['idsoal']);
             ?>
 
             <?php foreach ($listJawaban as $jawabanData) { ?>
@@ -134,9 +106,7 @@ $dataSoal = $soal->getQuestion($halaman_ke);
     <?php } ?>
 
     <?php if ($halaman_ke > 1) { ?>
-
         <button type="submit" name="previous">Previous</button>
-
     <?php } ?>
 
     <button type="submit" name="next">Next</button>

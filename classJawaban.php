@@ -8,13 +8,21 @@ class Jawaban extends Koneksi
         parent::__construct();
     }
 
+    //pke order by rand
     public function getAnswerByQuestion($idsoal)
     {
-        $sql = "SELECT * FROM jawaban WHERE idsoal = ?";
+        $sql = "SELECT * FROM jawaban WHERE idsoal = ? ORDER BY RAND()";
         $stmt = $this->mysqli->prepare($sql);
         $stmt->bind_param("i", $idsoal);
         $stmt->execute();
-        return $stmt->get_result();
+        $res = $stmt->get_result();
+
+        $data = array();
+        while ($row = $res->fetch_assoc()) {
+            $data[] = $row;
+        }
+        $stmt->close();
+        return $data;
     }
 
     public function getTrueAnswer($idsoal)
@@ -24,7 +32,9 @@ class Jawaban extends Koneksi
         $stmt->bind_param("i", $idsoal);
         $stmt->execute();
         $res = $stmt->get_result();
-        return $res->fetch_assoc();
+        $data = $res->fetch_assoc();
+        $stmt->close();
+        return $data;
     }
 }
 ?>

@@ -1,63 +1,74 @@
 <?php
 session_start();
-include "classJawaban.php";
-include "classSoal.php";
+
+require_once "classSoal.php";
+require_once "classJawaban.php";
 
 $soal = new Soal();
 $jawaban = new Jawaban();
-$jawabanUser = $_SESSION['jawaban'];
+
+$jawabanUser = isset($_SESSION['jawaban']) ? $_SESSION['jawaban'] : array();
 
 $jumlahBenar = 0;
 $totalSoal = 0;
 
-$dataSoal = $soal->getAllQuestion();
+$listSoal = $soal->getAllQuestion();
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Halaman Kesimpulan</title>
+</head>
+<body>
 
-while ($data = $dataSoal->fetch_assoc()) {
+<?php
+foreach ($listSoal as $data) {
 
     $totalSoal++;
-
     $idSoal = $data['idsoal'];
 
     $dataJawaban = $jawaban->getAnswerByQuestion($idSoal);
     $jawabanBenar = $jawaban->getTrueAnswer($idSoal);
 
-    $idJawabanUser = $jawabanUser[$idSoal];
-    $isiJawabanUser = "";
+    $idJawabanUser = isset($jawabanUser[$idSoal]) ? $jawabanUser[$idSoal] : null;
+    $isiJawabanUser = "Tidak dijawab";
 
-    while ($jwb = $dataJawaban->fetch_assoc()) {
+    foreach ($dataJawaban as $jwb) {
         if ($jwb['idjawaban'] == $idJawabanUser) {
             $isiJawabanUser = $jwb['isi_jawaban'];
         }
     }
 
-    if ($idJawabanUser == $jawabanBenar['idjawaban']) {
+    if ($idJawabanUser !== null && $idJawabanUser == $jawabanBenar['idjawaban']) {
         $jumlahBenar++;
         $benar = true;
     } else {
         $benar = false;
     }
 
-    echo $data['nomor'] . ". ";
-    echo $data['pertanyaan'] . "<br>";
+    // Tampilkan nomor dan pertanyaan (teks cetak tebal)
+    echo "<b>" . $data['nomor'] . ". " . $data['pertanyaan'] . "</b><br>";
 
-    echo "Jawaban user : ";
-    echo $isiJawabanUser;
+    // Tampilkan jawaban user
+    echo "Jawaban user : " . $isiJawabanUser;
 
     if ($benar) {
-        echo " (benar)";
+        echo " <span style='color:green;'>(benar)</span><br>";
     } else {
-        echo " (salah)<br>";
-        echo "Jawaban benar : ";
-        echo $jawabanBenar['isi_jawaban'];
+        echo " <span style='color:red;'>(salah)</span><br>";
+        echo "Jawaban benar : " . $jawabanBenar['isi_jawaban'] . "<br>";
     }
 
-    echo "<br><br>";
+    echo "<hr>";
 }
-$skorAkhir = $jumlahBenar * 10;
-echo "Skor Akhir : " . $skorAkhir;
+
+// Hitung Skor Akhir
+$skorAkhir = ($totalSoal > 0) ? ($jumlahBenar / $totalSoal) * 100 : 0;
+
+echo "<b>Skor Akhir : " . $skorAkhir . "</b><br><br>";
 ?>
 
-<br><br>
-<form method="POST" action="index.php">
-    <button type="submit" name="btnPlayAgain">Play Again</button>
-</form>
+<a href="index.php?playagain=1">PLAY AGAIN</a>
+
+</body>
+</html>
