@@ -1,6 +1,7 @@
 <?php
 session_start();
-include "class.php";
+include "classJawaban.php";
+include "classSoal.php";
 
 $soal = new Soal();
 $jawaban = new Jawaban();

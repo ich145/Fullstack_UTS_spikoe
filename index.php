@@ -2,7 +2,10 @@
 
 session_start();
 
-require_once("class.php");
+//require_once("class.php");\
+require_once("classSoal.php");
+require_once("classJawaban.php");
+
 
 $soal = new Soal();
 $jawaban = new Jawaban();
