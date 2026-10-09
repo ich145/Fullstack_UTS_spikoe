@@ -1,23 +1,24 @@
 <?php
 session_start();
 
-require_once "classSoal.php";
-require_once "classJawaban.php";
-
-$soal = new Soal();
-$jawaban = new Jawaban();
-
+// Reset session jika tombol Play Again diklik
 if (isset($_POST['btnPlayAgain']) || isset($_GET['playagain'])) {
-    $_SESSION['jawaban'] = array();
+    unset($_SESSION['jawaban']);
+    header("Location: index.php");
+    exit;
 }
 
 if (!isset($_SESSION['jawaban'])) {
     $_SESSION['jawaban'] = array();
 }
 
-// Mengambil angka halaman terakhir dari method Class
-$halamanTerakhir = $soal->getHalamanTerakhir();
+require_once "classSoal.php";
+require_once "classJawaban.php";
 
+$soal = new Soal();
+$jawaban = new Jawaban();
+
+$halamanTerakhir = $soal->getHalamanTerakhir();
 $halaman_ke = isset($_GET['halaman']) ? (int)$_GET['halaman'] : 1;
 
 if (isset($_POST['next'])) {
@@ -46,12 +47,10 @@ if (isset($_POST['previous'])) {
     }
 
     $halamanSebelumnya = $halaman_ke - 1;
-
     header("Location: index.php?halaman=" . $halamanSebelumnya);
     exit;
 }
 
-// Ambil list soal berbentuk Array
 $listSoal = $soal->getQuestion($halaman_ke);
 ?>
 
@@ -59,6 +58,11 @@ $listSoal = $soal->getQuestion($halaman_ke);
 <html>
 <head>
     <title>Halaman Soal</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.5; }
+        .soal-item { margin-bottom: 20px; }
+        button { cursor: pointer; padding: 5px 12px; }
+    </style>
 </head>
 <body>
 
@@ -67,42 +71,35 @@ $listSoal = $soal->getQuestion($halaman_ke);
     <h1>Halaman Soal <?php echo $halaman_ke; ?></h1>
 
     <?php foreach ($listSoal as $data) { ?>
-
-        <div>
+        <div class="soal-item">
             <h3>
                 <?php echo $data['nomor']; ?>.
                 <?php echo $data['pertanyaan']; ?>
             </h3>
 
-            <?php
-            // Opsi jawaban dari method Class Jawaban (sudah acak)
-            $listJawaban = $jawaban->getAnswerByQuestion($data['idsoal']);
-            ?>
+            <?php $listJawaban = $jawaban->getAnswerByQuestion($data['idsoal']); ?>
 
             <?php foreach ($listJawaban as $jawabanData) { ?>
-
                 <p>
-                    <input
-                        type="radio"
-                        name="jawaban[<?php echo $data['idsoal']; ?>]"
-                        value="<?php echo $jawabanData['idjawaban']; ?>"
-                        <?php
-                        if (
-                            isset($_SESSION['jawaban'][$data['idsoal']]) &&
-                            $_SESSION['jawaban'][$data['idsoal']] == $jawabanData['idjawaban']
-                        ) {
-                            echo "checked";
-                        }
-                        ?>
-                    >
-
-                    <?php echo $jawabanData['isi_jawaban']; ?>
+                    <label>
+                        <input
+                            type="radio"
+                            name="jawaban[<?php echo $data['idsoal']; ?>]"
+                            value="<?php echo $jawabanData['idjawaban']; ?>"
+                            <?php
+                            if (
+                                isset($_SESSION['jawaban'][$data['idsoal']]) &&
+                                $_SESSION['jawaban'][$data['idsoal']] == $jawabanData['idjawaban']
+                            ) {
+                                echo "checked";
+                            }
+                            ?>
+                        >
+                        <?php echo $jawabanData['isi_jawaban']; ?>
+                    </label>
                 </p>
-
             <?php } ?>
-
         </div>
-
     <?php } ?>
 
     <?php if ($halaman_ke > 1) { ?>

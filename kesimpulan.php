@@ -18,12 +18,18 @@ $listSoal = $soal->getAllQuestion();
 <html>
 <head>
     <title>Halaman Kesimpulan</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; line-height: 1.5; }
+        .benar { color: green; }
+        .salah { color: red; }
+    </style>
 </head>
 <body>
 
+<h1>Halaman Kesimpulan</h1>
+
 <?php
 foreach ($listSoal as $data) {
-
     $totalSoal++;
     $idSoal = $data['idsoal'];
 
@@ -39,31 +45,30 @@ foreach ($listSoal as $data) {
         }
     }
 
-    if ($idJawabanUser !== null && $idJawabanUser == $jawabanBenar['idjawaban']) {
+    // Menggunakan pembanding sederhana != dan != null menggantikan !==
+    if ($idJawabanUser != null && isset($jawabanBenar['idjawaban']) && $idJawabanUser == $jawabanBenar['idjawaban']) {
         $jumlahBenar++;
         $benar = true;
     } else {
         $benar = false;
     }
 
-    // Tampilkan nomor dan pertanyaan (teks cetak tebal)
     echo "<b>" . $data['nomor'] . ". " . $data['pertanyaan'] . "</b><br>";
-
-    // Tampilkan jawaban user
     echo "Jawaban user : " . $isiJawabanUser;
 
     if ($benar) {
-        echo " <span style='color:green;'>(benar)</span><br>";
+        echo " <span class='benar'>(benar)</span><br>";
     } else {
-        echo " <span style='color:red;'>(salah)</span><br>";
-        echo "Jawaban benar : " . $jawabanBenar['isi_jawaban'] . "<br>";
+        echo " <span class='salah'>(salah)</span><br>";
+        $teksJawabanBenar = isset($jawabanBenar['isi_jawaban']) ? $jawabanBenar['isi_jawaban'] : '';
+        echo "Jawaban benar : " . $teksJawabanBenar . "<br>";
     }
 
     echo "<hr>";
 }
 
-// Hitung Skor Akhir
-$skorAkhir = ($totalSoal > 0) ? ($jumlahBenar / $totalSoal) * 100 : 0;
+// Rumus skor akhir (1 nomor benar = 10 poin)
+$skorAkhir = $jumlahBenar * 10;
 
 echo "<b>Skor Akhir : " . $skorAkhir . "</b><br><br>";
 ?>
