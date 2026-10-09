@@ -45,7 +45,6 @@ foreach ($listSoal as $data) {
         }
     }
 
-    // Menggunakan pembanding sederhana != dan != null menggantikan !==
     if ($idJawabanUser != null && isset($jawabanBenar['idjawaban']) && $idJawabanUser == $jawabanBenar['idjawaban']) {
         $jumlahBenar++;
         $benar = true;
@@ -67,7 +66,7 @@ foreach ($listSoal as $data) {
     echo "<hr>";
 }
 
-// Rumus skor akhir (1 nomor benar = 10 poin)
+//skor akhir
 $skorAkhir = $jumlahBenar * 10;
 
 echo "<b>Skor Akhir : " . $skorAkhir . "</b><br><br>";

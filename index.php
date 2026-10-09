@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Reset session jika tombol Play Again diklik
+//reset session jika tombol Play Again diklik
 if (isset($_POST['btnPlayAgain']) || isset($_GET['playagain'])) {
     unset($_SESSION['jawaban']);
     header("Location: index.php");
