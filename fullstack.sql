@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Sep 21, 2026 at 11:46 AM
--- Server version: 8.4.3
--- PHP Version: 8.3.33
+-- Host: 127.0.0.1
+-- Generation Time: Dec 19, 2026 at 02:51 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,11 +28,11 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `jawaban` (
-  `idjawaban` int NOT NULL,
-  `idsoal` int NOT NULL,
+  `idjawaban` int(11) NOT NULL,
+  `idsoal` int(11) NOT NULL,
   `isi_jawaban` text NOT NULL,
   `benarkah` tinyint(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `jawaban`
@@ -87,11 +87,11 @@ INSERT INTO `jawaban` (`idjawaban`, `idsoal`, `isi_jawaban`, `benarkah`) VALUES
 --
 
 CREATE TABLE `soal` (
-  `idsoal` int NOT NULL,
-  `nomor` int NOT NULL,
+  `idsoal` int(11) NOT NULL,
+  `nomor` int(11) NOT NULL,
   `pertanyaan` text NOT NULL,
-  `halaman_ke` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `halaman_ke` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `soal`
@@ -100,14 +100,14 @@ CREATE TABLE `soal` (
 INSERT INTO `soal` (`idsoal`, `nomor`, `pertanyaan`, `halaman_ke`) VALUES
 (1, 1, 'Apa ibu kota dari provinsi Jawa Barat?', 1),
 (2, 2, 'Berapa jumlah sisi yang dimiliki oleh sebuah segitiga?', 1),
-(3, 3, 'Planet manakah yang dikenal sebagai Planet Merah?', 2),
-(4, 4, 'Hewan apakah yang merupakan mamalia terbesar di bumi?', 2),
-(5, 5, 'Siapa penemu lampu pijar yang terkenal?', 3),
-(6, 6, 'Candi Borobudur terletak di provinsi...', 3),
-(7, 7, 'Gas apa yang dibutuhkan manusia untuk bernapas?', 4),
-(8, 8, 'Apa lagu kebangsaan negara Indonesia?', 4),
-(9, 9, 'Organ tubuh manusia yang berfungsi memompa darah adalah...', 5),
-(10, 10, 'Mata uang resmi dari negara Jepang adalah...', 5);
+(3, 3, 'Planet manakah yang dikenal sebagai Planet Merah?', 1),
+(4, 4, 'Hewan apakah yang merupakan mamalia terbesar di bumi?', 1),
+(5, 5, 'Siapa penemu lampu pijar yang terkenal?', 2),
+(6, 6, 'Candi Borobudur terletak di provinsi...', 2),
+(7, 7, 'Gas apa yang dibutuhkan manusia untuk bernapas?', 2),
+(8, 8, 'Apa lagu kebangsaan negara Indonesia?', 2),
+(9, 9, 'Organ tubuh manusia yang berfungsi memompa darah adalah...', 3),
+(10, 10, 'Mata uang resmi dari negara Jepang adalah...', 3);
 
 --
 -- Indexes for dumped tables
@@ -134,13 +134,13 @@ ALTER TABLE `soal`
 -- AUTO_INCREMENT for table `jawaban`
 --
 ALTER TABLE `jawaban`
-  MODIFY `idjawaban` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `idjawaban` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
 -- AUTO_INCREMENT for table `soal`
 --
 ALTER TABLE `soal`
-  MODIFY `idsoal` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `idsoal` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Constraints for dumped tables

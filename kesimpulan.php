@@ -18,10 +18,39 @@ $listSoal = $soal->getAllQuestion();
 <html>
 <head>
     <title>Halaman Kesimpulan</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
-        body { font-family: sans-serif; margin: 20px; line-height: 1.5; }
-        .benar { color: green; }
-        .salah { color: red; }
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        .benar {
+            color: green;
+        }
+
+        .salah {
+            color: red;
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                margin: 15px;
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
 <body>
